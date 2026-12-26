@@ -4,6 +4,10 @@ A 3D astronaut simulator in Unity 6 (HDRP). Walk to the rocket, fly it to orbit 
 
 ![Title screen](docs/title.jpg)
 
+## Download
+
+[Windows](https://github.com/Aavishkar331/AstroSim/releases/latest/download/AstroSim-Windows.zip) or [Linux](https://github.com/Aavishkar331/AstroSim/releases/latest/download/AstroSim-Linux.zip), about 500 MB each. Unzip and run, no install. Needs a graphics card that can handle a modern 3D game.
+
 ## Chapters
 
 | # | Chapter | What you do |
@@ -30,7 +34,7 @@ Easy, Normal and Hard, with three stars per chapter.
 ![Flight report](docs/flight-report.jpg)
 ![Splashdown](docs/splashdown.jpg)
 
-## Run it
+## Open the project in Unity
 
 1. Clone the repo and open it in Unity **6000.6.7f1**.
 2. Click **AstroSim > Build Launch Scene** and wait. This makes the scene and about 670 MB of generated assets, which are not in git.

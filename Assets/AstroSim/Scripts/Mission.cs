@@ -119,7 +119,7 @@ namespace AstroSim
             var kb = Keyboard.current; if (kb == null) return;
             if (phase == Phase.Menu)
             {
-                if (kb.enterKey.wasPressedThisFrame || kb.digit1Key.wasPressedThisFrame) Load(1); else if (kb.digit2Key.wasPressedThisFrame) Load(2); else if (kb.digit3Key.wasPressedThisFrame) Load(3); else if (kb.digit4Key.wasPressedThisFrame) Load(4); else if (kb.digit5Key.wasPressedThisFrame) Load(5); else if (kb.digit6Key.wasPressedThisFrame) Load(6); else if (kb.digit7Key.wasPressedThisFrame) Load(7); else if (kb.digit8Key.wasPressedThisFrame) Load(8); else if (kb.digit9Key.wasPressedThisFrame) Load(9); if (kb.dKey.wasPressedThisFrame) { Game.Level++; RocketAudio.Click(); }
+                if (kb.enterKey.wasPressedThisFrame || kb.digit1Key.wasPressedThisFrame) Load(1); else if (kb.digit2Key.wasPressedThisFrame) Load(2); else if (kb.digit3Key.wasPressedThisFrame) Load(3); else if (kb.digit4Key.wasPressedThisFrame) Load(4); else if (kb.digit5Key.wasPressedThisFrame) Load(5); else if (kb.digit6Key.wasPressedThisFrame) Load(6); else if (kb.digit7Key.wasPressedThisFrame) Load(7); else if (kb.digit8Key.wasPressedThisFrame) Load(8); else if (kb.digit9Key.wasPressedThisFrame) Load(9); if (kb.dKey.wasPressedThisFrame) { Game.Level++; RocketAudio.Click(); } if (kb.qKey.wasPressedThisFrame && !Application.isEditor) Application.Quit();
                 return;
             }
             if (kb.mKey.wasPressedThisFrame) { Load(0); return; } if (phase == Phase.Splash && kb.digit9Key.wasPressedThisFrame) { Load(9); return; }

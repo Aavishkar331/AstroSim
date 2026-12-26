@@ -53,7 +53,7 @@ namespace AstroSim
         }
 
         static string St(int c) { int n = Game.Stars(c); string t = ""; for (int i = 0; i < 3; i++) t += i < n ? "<color=#FFD940>\u2605</color>" : "<color=#556677>\u2605</color>"; return t; }
-        static string MenuText() { float b = PlayerPrefs.GetFloat("astro.race", 0); return "<color=#FFD940>" + Game.Rank + "    \u2605 " + Game.AllStars + " / 27</color>\n\n<color=#66DBFF>ENTER</color>  Start the mission        <color=#66DBFF>D</color>  " + Game.LevelName + "        <color=#66DBFF>C</color>  Flight report" + (b > 0 ? "        Race  " + b.ToString("0.00") + " s" : ""); }
+        static string MenuText() { float b = PlayerPrefs.GetFloat("astro.race", 0); return "<color=#FFD940>" + Game.Rank + "    \u2605 " + Game.AllStars + " / 27</color>\n\n<color=#66DBFF>ENTER</color>  Start the mission        <color=#66DBFF>D</color>  " + Game.LevelName + "        <color=#66DBFF>C</color>  Flight report" + (Application.isEditor ? "" : "        <color=#66DBFF>Q</color>  Quit") + (b > 0 ? "        Race  " + b.ToString("0.00") + " s" : ""); }
         static string Col(int a, int b) { string t = ""; for (int i = a; i <= b; i++) t += "<color=#66DBFF>" + i + "</color>   " + St(i) + "   " + Game.Names[i] + "\n"; return t; }
         void Fun(Mission m, bool play)
         {
