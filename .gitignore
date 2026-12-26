@@ -1,0 +1,23 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/Captures/
+/Recordings/
+/_to_delete/
+*.csproj
+*.sln
+*.slnx
+.vs/
+.vscode/
+.idea/
+
+# Made by the "AstroSim > Build Launch Scene" menu (about 670 MB, some files over GitHub's 100 MB limit)
+/Assets/AstroSim/Generated/*
+!/Assets/AstroSim/Generated/.gitkeep
+/Assets/AstroSim/Launch.unity
+/Assets/AstroSim/Launch.unity.meta
