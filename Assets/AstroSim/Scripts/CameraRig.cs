@@ -11,7 +11,7 @@ namespace AstroSim
         public Transform ship; public Volume volume; public Renderer[] helmet; public Vector3 eye = new Vector3(0, .36f, -.06f); public Walker walker; public StationLife life; public Eva eva; public ZeroG zero; public Moon moon;
         public int mode; [System.NonSerialized] public float yaw, look = 5, orbitYaw = 215, orbitPitch = 4, dist = 120;
         [System.NonSerialized] public CockpitSwitch hover; [System.NonSerialized] public Strap hoverStrap;
-        Camera cam; Exposure exposure; IndirectLightingController indirect; HDShadowSettings shadows; float looked = -9, lag, cabYaw, cabPitch; Vector3 fwd;
+        Camera cam; Exposure exposure; IndirectLightingController indirect; HDShadowSettings shadows; float looked = -9, lag, cabYaw, cabPitch, side = -1; Vector3 fwd;
 
         void Awake() { cam = GetComponent<Camera>(); var p = volume.profile; p.TryGet(out exposure); p.TryGet(out indirect); p.TryGet(out shadows); }
 
@@ -67,7 +67,7 @@ namespace AstroSim
             }
             else if (mode == 1)
             {
-                Vector3 p = new Vector3(-.72f, .66f, .72f) + n * .015f * s, to = new Vector3(.04f, .1f, -.08f); if (m.phase == Mission.Phase.ZeroG) to = zero.pos - Vector3.up * .3f; to -= p;
+                if (m.phase == Mission.Phase.ZeroG) side = Mathf.MoveTowards(side, zero.pos.x > .15f ? -1 : zero.pos.x < -.15f ? 1 : side < 0 ? -1 : 1, 2 * Time.deltaTime); else side = -1; Vector3 p = new Vector3(.72f * side, .66f, .72f) + n * .015f * s, to = new Vector3(.04f, .1f, -.08f); if (m.phase == Mission.Phase.ZeroG) to = zero.pos - Vector3.up * .3f; to -= p;
                 transform.position = ship.TransformPoint(p); transform.rotation = ship.rotation * Quaternion.LookRotation(to) * Quaternion.Euler(cabPitch, cabYaw, 0); cam.fieldOfView = 72;
             }
             else if (mode == 3) { transform.SetPositionAndRotation(ship.TransformPoint(new Vector3(0, 0, 3.0f)), ship.rotation); cam.fieldOfView = 48; }
